@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Clínica Iberoamericana</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container py-5">
+    <h2 class="text-center text-primary mb-4">Inicio de Sesión</h2>
+    <form class="p-4 shadow rounded bg-white mx-auto" style="max-width:400px;" onsubmit="redirigirUsuario(event)">
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select id="rol" class="form-select" required>
+          <option value="">Selecciona tu rol...</option>
+          <option value="paciente">Paciente</option>
+          <option value="medico">Médico</option>
+          <option value="colaborador">Colaborador</option>
+        </select>
+      </div>
+      <button class="btn btn-float btn-primary w-100">Ingresar</button>
+    </form>
+  </div>
+
+  <script>
+    function redirigirUsuario(e){
+      e.preventDefault();
+      const rol = document.getElementById('rol').value;
+      if(rol === "paciente") location.href="paciente.html";
+      else if(rol === "medico") location.href="medico.html";
+      else if(rol === "colaborador") location.href="colaborador.html";
+    }
+  </script>
+</body>
+</html>

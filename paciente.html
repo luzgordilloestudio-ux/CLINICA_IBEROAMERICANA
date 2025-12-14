@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Paciente - Clínica Iberoamericana</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="index.html">
+        <img src="img/logo.png" width="40" class="me-2">Paciente - Clínica Iberoamericana
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menuPac">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPac">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#citas" class="nav-link text-white">Solicitar Cita</a></li>
+          <li class="nav-item"><a href="#archivos" class="nav-link text-white">Autorizaciones</a></li>
+          <li class="nav-item"><a href="#historial" class="nav-link text-white">Mis Citas</a></li>
+          <li class="nav-item"><a href="login.html" class="nav-link text-white">Cerrar Sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="text-center text-primary mb-5">Bienvenido(a), Paciente</h2>
+
+    <section id="citas" class="mb-5">
+      <h4 class="text-primary">Solicitar Cita Médica</h4>
+      <form class="p-4 bg-white shadow rounded">
+        <div class="mb-3">
+          <label class="form-label">Especialidad</label>
+          <select class="form-select" required>
+            <option value="">Selecciona...</option>
+            <option>Medicina General</option>
+            <option>Cardiología</option>
+            <option>Dermatología</option>
+            <option>Ginecología</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Fecha disponible</label>
+          <input type="date" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-float btn-primary">Solicitar</button>
+      </form>
+    </section>
+
+    <section id="archivos" class="mb-5">
+      <h4 class="text-primary">Subir Autorizaciones Médicas</h4>
+      <form class="p-4 bg-white shadow rounded">
+        <div class="mb-3">
+          <label class="form-label">Tipo de documento</label>
+          <select class="form-select" required>
+            <option value="">Selecciona...</option>
+            <option>Orden médica</option>
+            <option>Examen</option>
+            <option>Referencia</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Archivo</label>
+          <input type="file" class="form-control" required>
+        </div>
+        <button class="btn btn-float btn-primary">Subir</button>
+      </form>
+    </section>
+
+    <section id="historial">
+      <h4 class="text-primary">Mis Citas y Autorizaciones Previas</h4>
+      <table class="table table-bordered table-striped mt-3 bg-white shadow-sm">
+        <thead class="table-primary">
+          <tr>
+            <th>Fecha</th>
+            <th>Especialidad</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2025-11-15</td><td>Medicina General</td><td>Aprobada</td></tr>
+          <tr><td>2025-11-22</td><td>Cardiología</td><td>Pendiente</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

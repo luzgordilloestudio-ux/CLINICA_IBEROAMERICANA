@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Colaborador</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark" style="background:linear-gradient(90deg,#0d6efd,#2ac6d6);">
+    <div class="container">
+      <a class="navbar-brand text-white" href="index.html"><img src="img/logo.png" height="48" class="me-2">Colaborador</a>
+      <div><button class="btn btn-light btn-sm" onclick="logout()">Cerrar sesión</button></div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h3 class="text-primary-strong">Panel Colaborador</h3>
+    <div class="row g-4 mt-3">
+      <div class="col-md-6">
+        <div class="card p-3 shadow-soft">
+          <h5>Buscar historias</h5>
+          <div class="mb-2"><input id="b_email" class="form-control" placeholder="correo@paciente.com"></div>
+          <button id="b_btn" class="btn btn-float secondary">Buscar</button>
+          <div id="resBus" class="mt-3"></div>
+        </div>
+
+        <div class="card p-3 shadow-soft mt-3">
+          <h5>Asistencias</h5>
+          <div id="asistencias">No hay registros</div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3 shadow-soft">
+          <h5>Autorizaciones</h5>
+          <div id="listaAuth">No hay autorizaciones</div>
+        </div>
+
+        <div class="card p-3 shadow-soft mt-3">
+          <h5>Reportes</h5>
+          <button id="btnReporte" class="btn btn-float">Generar</button>
+          <div id="areaReport" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if(!cur){ alert('Debes iniciar sesión'); window.location.href='login.html'; return; }
+  const eff = localStorage.getItem('impersonatedRole') || cur.rol;
+  if(eff !== 'colaborador'){ alert('Acceso denegado para tu rol actual'); window.location.href='index.html'; return; }
+
+  document.getElementById('b_btn').addEventListener('click', function(){
+    const email = document.getElementById('b_email').value.trim().toLowerCase();
+    const hs = JSON.parse(localStorage.getItem('histories')||'[]').filter(h=>h.paciente.toLowerCase()===email);
+    const el = document.getElementById('resBus');
+    if(!hs.length) el.innerHTML='<div class="text-muted">No hay historias</div>';
+    else el.innerHTML = hs.map(h=>'<div class="small mb-2 border p-2">'+h.fecha+' — '+h.paciente+'<div>'+h.texto+'</div></div>').join('');
+  });
+
+  // render auths
+  const auths = JSON.parse(localStorage.getItem('auths')||'[]');
+  document.getElementById('listaAuth').innerHTML = auths.length? auths.map(a=>'<div class="mb-2 small border p-2">'+a.fecha+' — '+a.paciente+' — '+a.filename+'</div>').join('') : 'No hay autorizaciones';
+
+  document.getElementById('btnReporte').addEventListener('click', function(){
+    const apps = JSON.parse(localStorage.getItem('appointments')||'[]');
+    const map = {};
+    apps.forEach(a=> map[a.especial]=(map[a.especial]||0)+1);
+    document.getElementById('areaReport').innerHTML = '<pre>'+JSON.stringify(map,null,2)+'</pre>';
+  });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Colaborador - Clínica Iberoamericana</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="index.html">
+        <img src="img/logo.png" width="40" class="me-2">Colaborador - Clínica Iberoamericana
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menuCol">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuCol">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#historias" class="nav-link text-white">Historias Clínicas</a></li>
+          <li class="nav-item"><a href="#asistencias" class="nav-link text-white">Asistencias</a></li>
+          <li class="nav-item"><a href="#reportes" class="nav-link text-white">Reportes Médicos</a></li>
+          <li class="nav-item"><a href="login.html" class="nav-link text-white">Cerrar Sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="text-center text-primary mb-5">Panel del Colaborador</h2>
+
+    <section id="historias" class="mb-5">
+      <h4 class="text-primary">Acceso a Historias Clínicas</h4>
+      <form class="p-4 bg-white shadow rounded">
+        <div class="mb-3">
+          <label class="form-label">Documento del Paciente</label>
+          <input type="text" class="form-control" placeholder="Ej. 1012345678" required>
+        </div>
+        <button class="btn btn-float btn-primary">Buscar</button>
+      </form>
+    </section>
+
+    <section id="asistencias" class="mb-5">
+      <h4 class="text-primary">Gestión de Asistencias</h4>
+      <table class="table table-bordered bg-white shadow-sm">
+        <thead class="table-primary">
+          <tr><th>Empleado</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Carolina Ruiz</td><td>2025-11-12</td><td>Inasistencia</td><td><button class="btn btn-sm btn-primary">Revisar</button></td></tr>
+          <tr><td>Luis Torres</td><td>2025-11-12</td><td>Asistió</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="reportes">
+      <h4 class="text-primary">Reportes Médicos</h4>
+      <form class="p-4 bg-white shadow rounded">
+        <div class="mb-3">
+          <label class="form-label">Tipo de reporte</label>
+          <select class="form-select" required>
+            <option value="">Selecciona...</option>
+            <option>General</option>
+            <option>De autorizaciones</option>
+            <option>De citas</option>
+          </select>
+        </div>
+        <button class="btn btn-float btn-primary">Generar Reporte</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

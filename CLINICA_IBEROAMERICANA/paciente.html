@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Paciente</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark" style="background:linear-gradient(90deg,#0d6efd,#2ac6d6);">
+    <div class="container">
+      <a class="navbar-brand text-white" href="index.html"><img src="img/logo.png" height="48" class="me-2">Paciente</a>
+      <div><button class="btn btn-light btn-sm" onclick="logout()">Cerrar sesión</button></div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h3 class="text-primary-strong">Panel Paciente</h3>
+    <div class="row g-4 mt-3">
+      <div class="col-md-6">
+        <div class="card shadow-soft p-3">
+          <h5>Solicitar cita</h5>
+          <form id="formCita">
+            <div class="mb-2"><label>Especialidad</label><select id="c_especial" class="form-select"><option value="">Selecciona...</option><option>Medicina General</option><option>Cardiología</option></select></div>
+            <div class="mb-2"><label>Fecha</label><input id="c_fecha" type="date" class="form-control"></div>
+            <div class="mb-2"><label>Hora</label><input id="c_hora" type="time" class="form-control"></div>
+            <button class="btn btn-float" type="submit">Solicitar</button>
+          </form>
+        </div>
+
+        <div class="card shadow-soft p-3 mt-3">
+          <h5>Subir autorización</h5>
+          <form id="formAuth">
+            <div class="mb-2"><label>Archivo</label><input id="f_file" type="file" class="form-control" accept="image/*,.pdf"></div>
+            <div class="mb-2"><label>Descripción</label><input id="f_desc" class="form-control"></div>
+            <button class="btn btn-float" type="submit">Subir</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-soft p-3">
+          <h5>Mis citas</h5>
+          <div id="misCitas">No tienes citas.</div>
+        </div>
+
+        <div class="card shadow-soft p-3 mt-3">
+          <h5>Mis autorizaciones</h5>
+          <div id="misAuth">No tienes autorizaciones.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // require login (simple)
+  const cur = JSON.parse(localStorage.getItem('currentUser'));
+  if(!cur){ alert('Debes iniciar sesión como paciente'); window.location.href='login.html'; return; }
+  // If impersonated role is set, use it
+  const eff = localStorage.getItem('impersonatedRole') || cur.rol;
+  if(eff !== 'paciente'){ alert('Acceso denegado para tu rol actual'); window.location.href='index.html'; return; }
+
+  // render existing appointments for this user
+  function render(){
+    const apps = JSON.parse(localStorage.getItem('appointments')||'[]').filter(a=>a.paciente===cur.email);
+    const el = document.getElementById('misCitas');
+    if(!apps.length) el.innerText='No tienes citas.';
+    else el.innerHTML = apps.map(a=>'<div class="small mb-2 border p-2">'+a.especial+' — '+a.fecha+' '+a.hora+'</div>').join('');
+    const auths = JSON.parse(localStorage.getItem('auths')||'[]').filter(a=>a.paciente===cur.email);
+    const ea = document.getElementById('misAuth');
+    if(!auths.length) ea.innerText='No tienes autorizaciones.';
+    else ea.innerHTML = auths.map(x=>'<div class="mb-2 border p-2 small">'+x.desc+' — '+x.filename+'</div>').join('');
+  }
+  render();
+
+  document.getElementById('formCita').addEventListener('submit', function(e){
+    e.preventDefault();
+    const esp = document.getElementById('c_especial').value;
+    const fecha = document.getElementById('c_fecha').value;
+    const hora = document.getElementById('c_hora').value;
+    if(!esp||!fecha||!hora){ alert('Completa los campos'); return; }
+    const arr = JSON.parse(localStorage.getItem('appointments')||'[]');
+    arr.push({paciente:cur.email, especial:esp, fecha, hora, estado:'Solicitada'});
+    localStorage.setItem('appointments', JSON.stringify(arr));
+    alert('Cita solicitada');
+    render();
+  });
+
+  document.getElementById('formAuth').addEventListener('submit', function(e){
+    e.preventDefault();
+    const file = document.getElementById('f_file').files[0];
+    const desc = document.getElementById('f_desc').value;
+    if(!file){ alert('Selecciona archivo'); return; }
+    const reader = new FileReader();
+    reader.onload = function(){ 
+      const arr = JSON.parse(localStorage.getItem('auths')||'[]');
+      arr.push({paciente:cur.email, filename:file.name, data:reader.result, desc, fecha:(new Date()).toISOString().slice(0,10)});
+      localStorage.setItem('auths', JSON.stringify(arr));
+      alert('Autorización subida');
+      render();
+    };
+    reader.readAsDataURL(file);
+  });
+
+});
+</script>
+</body>
+</html>

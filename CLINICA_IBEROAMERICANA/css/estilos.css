@@ -1,0 +1,83 @@
+
+/* estilos.css - degradado azul -> turquesa, botones flotantes y estilo general */
+:root{
+  --azul-1: #0d6efd;
+  --azul-2: #2ac6d6; /* turquesa */
+  --text-dark: #0b2545;
+}
+
+body{
+  background: linear-gradient(180deg, #f4fbff 0%, #f8feff 100%);
+  color: var(--text-dark);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  padding-bottom: 100px; /* espacio para botones flotantes */
+}
+
+/* Header gradient */
+.header-hero{
+  background: linear-gradient(135deg, var(--azul-1), var(--azul-2));
+  color: white;
+  padding: 60px 0;
+}
+
+/* Logo grande */
+.logo-lg{
+  height: 72px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* tarjetas */
+.card-img-top{
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Botones flotantes redondeados */
+.fab{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  border-radius: 50px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 24px rgba(10,40,100,0.2);
+  background: linear-gradient(90deg, rgba(13,110,253,1), rgba(42,198,214,1));
+  color: white;
+  border: none;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.fab:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(10,40,100,0.28); }
+
+/* Floating group (for multiples) */
+.fab-group{ position: fixed; right: 24px; bottom: 24px; display:flex; flex-direction:column; gap:12px; align-items:flex-end; }
+
+/* small secondary FAB */
+.fab.secondary{
+  background: white;
+  color: var(--azul-1);
+  border: 2px solid rgba(13,110,253,0.12);
+  padding: 10px 12px;
+}
+
+/* sidebar simple */
+.sidebar {
+  width: 240px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-right: 1px solid rgba(10,20,40,0.04);
+  padding: 18px;
+  display: none;
+}
+.sidebar.visible{ display:block; }
+
+/* responsive content padding to avoid sidebar overlap */
+.content-with-sidebar{ margin-left: 260px; }
+
+/* small helpers */
+.shadow-soft{ box-shadow: 0 8px 24px rgba(10,30,90,0.06); }
+.text-primary-strong{ color: var(--azul-1); font-weight:700; }
